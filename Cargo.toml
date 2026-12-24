@@ -7,6 +7,7 @@ edition = "2024"
 poise = { git = "https://github.com/serenity-rs/poise", branch = "serenity-next" }
 tokio = { version = "1", features = ["full"] }
 dotenvy = "0.15.7"
+logos = "0.16"
 
 [patch."https://github.com/serenity-rs/serenity"]
 serenity = { git = "https://github.com/meditationmind/serenity", branch = "new-components" }
