@@ -13,12 +13,12 @@ pub fn generate_unique_id() -> u32 {
 pub enum MessageComponent {
     TextDisplay(TextDisplay),
     Separator(Separator),
-    Button(Button),
-    LinkButton(LinkButton),
-    Container(Container),
+    Section(Section),
     MediaGallery(MediaGallery),
+    File(File),
     ActionRow(ActionRow),
-    SelectMenu(SelectMenu),
+    Container(Container),
+    Collapsible(Collapsible),
 }
 
 impl ToJson for MessageComponent {
@@ -26,12 +26,12 @@ impl ToJson for MessageComponent {
         match self {
             Self::TextDisplay(c) => c.to_json(),
             Self::Separator(c) => c.to_json(),
-            Self::Button(c) => c.to_json(),
-            Self::LinkButton(c) => c.to_json(),
-            Self::Container(c) => c.to_json(),
+            Self::Section(c) => c.to_json(),
             Self::MediaGallery(c) => c.to_json(),
-            Self::SelectMenu(c) => c.to_json(),
+            Self::File(c) => c.to_json(),
             Self::ActionRow(c) => c.to_json(),
+            Self::Container(c) => c.to_json(),
+            Self::Collapsible(c) => c.to_json(),
         }
     }
 }
