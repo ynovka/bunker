@@ -1,5 +1,5 @@
 @debug
-component KapitolyPost(
+message KapitolyPost(
 	name: String = "### Пример использования переменных:",
 	items: List<String> = [
 		"элемент списка 1",
@@ -8,10 +8,10 @@ component KapitolyPost(
 ) {
     container(color=(0, 120, 255)) {
 		media_gallery {
-			media("attachment://test.png", description="test")
+			media("attachment://test.png", "test")
 		}
 
-		separator(true)
+		separator
 
 		text("{name}")
 
@@ -19,7 +19,7 @@ component KapitolyPost(
 			text("- {item}")
 		}
 
-		separator(true)
+		separator
 
 		text("""
 > :inbox_tray: **Выдача задачи**
