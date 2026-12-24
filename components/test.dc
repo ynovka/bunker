@@ -1,12 +1,15 @@
 @debug
-component Inventory(
-	name: String,
-	items: List<String>
+component KapitolyPost(
+	name: String = "let name",
 ) {
     container(color=(0, 120, 255)) {
 		media_gallery {
 			media("attachment://test.png", description="test")
 		}
+
+		separator(true)
+
+		text("{name}")
 
 		separator(true)
 
@@ -63,4 +66,29 @@ component Inventory(
 			secondary("Архив задач", custom_id="2", emoji=":card_box:", disabled=true)
 		}
 	}
+}
+
+modal TestModal(title="Тестовая форма", custom_id="1") {
+	label("0") {
+		checkbox_group("0") {
+			option("Суббота", "sat", default=true)
+			option("Воскресенье", "sun")
+		}
+	}
+	label("1") {
+		channel_select("1")
+	}
+	label("2") {
+		mentionable_select("2")
+	}
+	label("3") {
+		string_select("3") {
+			option("Обычная", "normal")
+			option("Высокая", "hard")
+		}
+	}
+	label("4") {
+		color_picker("4")
+	}
+
 }
