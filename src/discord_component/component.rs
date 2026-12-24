@@ -17,6 +17,7 @@ pub enum MessageComponent {
     LinkButton(LinkButton),
     Container(Container),
     MediaGallery(MediaGallery),
+    ActionRow(ActionRow),
     SelectMenu(SelectMenu),
 }
 
@@ -30,6 +31,7 @@ impl ToJson for MessageComponent {
             Self::Container(c) => c.to_json(),
             Self::MediaGallery(c) => c.to_json(),
             Self::SelectMenu(c) => c.to_json(),
+            Self::ActionRow(c) => c.to_json(),
         }
     }
 }

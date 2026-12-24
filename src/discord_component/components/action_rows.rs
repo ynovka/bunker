@@ -11,7 +11,7 @@ pub enum ButtonStyle {
 }
 
 pub struct Button {
-    unique_id: u32,
+    pub unique_id: Option<u32>,
     pub style: ButtonStyle,
     pub custom_id: String,
     pub label: String,
@@ -21,9 +21,9 @@ pub struct Button {
 
 impl ToJson for Button {
     fn to_json(&mut self) -> Value {
-        self.unique_id = generate_unique_id();
+        let id = *self.unique_id.get_or_insert_with(generate_unique_id);
         json!({
-            "id": self.unique_id,
+            "id": id,
             "type": 2,
             "style": self.style as u8,
             "custom_id": self.custom_id,
@@ -35,7 +35,7 @@ impl ToJson for Button {
 }
 
 pub struct LinkButton {
-    unique_id: u32,
+    unique_id: Option<u32>,
     pub url: String,
     pub label: String,
     pub emoji: Option<Emoji>,
@@ -44,9 +44,9 @@ pub struct LinkButton {
 
 impl ToJson for LinkButton {
     fn to_json(&mut self) -> Value {
-        self.unique_id = generate_unique_id();
+        let id = *self.unique_id.get_or_insert_with(generate_unique_id);
         json!({
-            "id": self.unique_id,
+            "id": id,
             "type": 2,
             "style": 5,
             "label": self.label,
@@ -76,7 +76,7 @@ impl ToJson for SelectMenuComponent {
 }
 
 pub struct SelectMenu {
-    unique_id: u32,
+    unique_id: Option<u32>,
     pub custom_id: String,
     pub placeholder: String,
     pub disabled: bool,
@@ -86,9 +86,9 @@ pub struct SelectMenu {
 
 impl ToJson for SelectMenu {
     fn to_json(&mut self) -> Value {
-        self.unique_id = generate_unique_id();
+        let id = *self.unique_id.get_or_insert_with(generate_unique_id);
         json!({
-            "id": self.unique_id,
+            "id": id,
             "type": 3,
             "custom_id": self.custom_id,
             "placeholder": self.placeholder,
@@ -116,15 +116,15 @@ impl ToJson for ActionRowComponent {
 }
 
 pub struct ActionRow {
-    unique_id: u32,
+    pub unique_id: Option<u32>,
     pub components: Vec<ActionRowComponent>,
 }
 
 impl ToJson for ActionRow {
     fn to_json(&mut self) -> Value {
-        self.unique_id = generate_unique_id();
+        let id = *self.unique_id.get_or_insert_with(generate_unique_id);
         json!({
-            "id": self.unique_id,
+            "id": id,
             "type": 1,
             "components": self
                 .components

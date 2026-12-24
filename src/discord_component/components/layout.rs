@@ -3,8 +3,26 @@ use crate::discord_component::{ ToJson, MessageComponent, generate_unique_id};
 use crate::discord_component::components::utils::MediaItem;
 use crate::discord_component::components::action_rows::{ActionRowComponent, Button, LinkButton};
 
+pub struct MessageComponentsV2{
+    pub content: String,
+    pub components: Vec<MessageComponent>,
+}
+
+impl ToJson for MessageComponentsV2 {
+    fn to_json(&mut self) -> Value {
+        json!({
+            "content": self.content,
+            "tts": false,
+            "flags": 32768,
+            "variables": "expr",
+            "embeds": [],
+            "components": self.components.iter_mut().map(MessageComponent::to_json).collect::<Vec<_>>(),
+        })
+    }
+}
+
 pub struct Container {
-    unique_id: u32,
+    pub unique_id: Option<u32>,
     pub components: Vec<MessageComponent>,
     pub accent_color: u32,
     pub spoiler: bool,
@@ -12,9 +30,9 @@ pub struct Container {
 
 impl ToJson for Container {
     fn to_json(&mut self) -> Value {
-        self.unique_id = generate_unique_id();
+        let id = *self.unique_id.get_or_insert_with(generate_unique_id);
         json!({
-            "id": self.unique_id,
+            "id": id,
             "type": 17,
             "accent_color": self.accent_color,
             "spoiler": self.spoiler,
@@ -24,15 +42,15 @@ impl ToJson for Container {
 }
 
 pub struct TextDisplay {
-    unique_id: u32,
+    pub unique_id: Option<u32>,
     pub content: String,
 }
 
 impl ToJson for TextDisplay {
     fn to_json(&mut self) -> Value {
-        self.unique_id = generate_unique_id();
+        let id = *self.unique_id.get_or_insert_with(generate_unique_id);
         json!({
-            "id": self.unique_id,
+            "id": id,
             "type": 10,
             "content": self.content
         })
@@ -46,17 +64,17 @@ pub enum SeparatorSpacing{
 }
 
 pub struct Separator {
-    unique_id: u32,
-    divider: bool,
-    spacing: SeparatorSpacing,
+    pub unique_id: Option<u32>,
+    pub divider: bool,
+    pub spacing: SeparatorSpacing,
 }
 
 impl ToJson for Separator {
     fn to_json(&mut self) -> Value {
-        self.unique_id = generate_unique_id();
+        let id = *self.unique_id.get_or_insert_with(generate_unique_id);
 
         json!({
-            "id": self.unique_id,
+            "id": id,
             "type": 14,
             "divider": self.divider,
             "spacing": self.spacing as u32
@@ -65,15 +83,15 @@ impl ToJson for Separator {
 }
 
 pub struct MediaGallery {
-    unique_id: u32,
+    unique_id: Option<u32>,
     pub items: Vec<MediaItem>,
 }
 
 impl ToJson for MediaGallery {
     fn to_json(&mut self) -> Value {
-        self.unique_id = generate_unique_id();
+        let id = *self.unique_id.get_or_insert_with(generate_unique_id);
         json!({
-            "id": self.unique_id,
+            "id": id,
             "type": 12,
             "items": self.items.iter_mut().map(MediaItem::to_json).collect::<Vec<_>>()
         })
@@ -81,7 +99,7 @@ impl ToJson for MediaGallery {
 }
 
 pub struct Thumbnail{
-    unique_id: u32,
+    unique_id: Option<u32>,
     pub media: MediaItem,
     pub description: Option<String>,
     pub size: u8,
@@ -89,9 +107,9 @@ pub struct Thumbnail{
 
 impl ToJson for Thumbnail {
     fn to_json(&mut self) -> Value {
-        self.unique_id = generate_unique_id();
+        let id = *self.unique_id.get_or_insert_with(generate_unique_id);
         json!({
-            "id": self.unique_id,
+            "id": id,
             "type": 11,
             "media": self.media.to_json(),
             "size": self.size,
@@ -116,16 +134,16 @@ impl ToJson for SectionAccessory {
 }
 
 pub struct Section{
-    unique_id: u32,
+    unique_id: Option<u32>,
     pub components: Vec<TextDisplay>,
     pub accessory: SectionAccessory,
 }
 
 impl ToJson for Section {
     fn to_json(&mut self) -> Value {
-        self.unique_id = generate_unique_id();
+        let id = *self.unique_id.get_or_insert_with(generate_unique_id);
         json!({
-            "id": self.unique_id,
+            "id": id,
             "type": 9,
             "components": self.components.iter_mut().map(TextDisplay::to_json).collect::<Vec<_>>(),
             "accessory": self.accessory.to_json()
