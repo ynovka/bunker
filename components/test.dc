@@ -1,7 +1,7 @@
 @debug
 component KapitolyPost(
 	name: String = "### Пример использования переменных:",
-	items: List<string> = [
+	items: List<String> = [
 		"элемент списка 1",
 		"элемент списка 2"
 	]
@@ -55,7 +55,10 @@ component KapitolyPost(
 	}
 }
 
-modal TestModal(title="Тестовая форма", custom_id="1") {
+modal TestModal(
+	title="Тестовая форма",
+	custom_id="1"
+) {
 	label("0") {
 		checkbox_group("0") {
 			option("Суббота", "sat", default=true)
