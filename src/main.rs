@@ -1,5 +1,6 @@
 mod bot;
 mod game;
+mod discord_components;
 
 #[tokio::main]
 async fn main() {
