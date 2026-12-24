@@ -8,7 +8,7 @@ mod discord_component;
 #[tokio::main]
 async fn main() {
 
-    // if let Ok(source) = fs::read_to_string("components/test.dc") {
+    // if let Ok(source) = fs::read_to_string("components/example.dc") {
     //     let mut lex = discord_component::lexer::Token::lexer(&*source);
     //
     //     while lex.next() != None {
